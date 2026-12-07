@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VHS ARCHIVE — OpenGL 3.3 Core Computer Graphics Technical Report</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}]});"></script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #1e3a8a;
+      --border: #e2e8f0;
+      --code-bg: #0f172a;
+      --code-ink: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px 24px;
+      background: #f1f5f9;
+      color: var(--ink);
+      font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.68;
+    }
+    .report-page {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--bg);
+      padding: 56px 64px;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--border);
+    }
+    h1 {
+      font-size: 26px;
+      line-height: 1.28;
+      color: #0f172a;
+      margin: 0 0 10px 0;
+      padding-bottom: 14px;
+      border-bottom: 3px solid var(--accent);
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      font-size: 19.5px;
+      color: var(--accent);
+      margin: 36px 0 12px 0;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 15.8px;
+      color: #1e293b;
+      margin: 24px 0 8px 0;
+      page-break-after: avoid;
+    }
+    p {
+      margin: 10px 0 14px 0;
+      text-align: justify;
+    }
+    ul, ol {
+      margin: 8px 0 16px 22px;
+      padding: 0;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 28px 0;
+    }
+    code {
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-size: 12.8px;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+    }
+    .code-wrap {
+      margin: 14px 0 20px 0;
+      border-radius: 7px;
+      overflow: hidden;
+      background: var(--code-bg);
+      border: 1px solid #1e293b;
+      page-break-inside: avoid;
+    }
+    .code-lang {
+      background: #1e293b;
+      color: #93c5fd;
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 14px;
+      letter-spacing: 0.06em;
+    }
+    .code-wrap pre {
+      margin: 0;
+      padding: 14px 16px;
+      overflow-x: auto;
+    }
+    .code-wrap code {
+      background: transparent;
+      border: 0;
+      color: var(--code-ink);
+      padding: 0;
+      font-size: 12.3px;
+      line-height: 1.52;
+    }
+    .table-wrap {
+      margin: 14px 0 22px 0;
+      overflow-x: auto;
+      page-break-inside: avoid;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.2px;
+    }
+    th {
+      background: #1e293b;
+      color: #ffffff;
+      text-align: left;
+      padding: 9px 12px;
+      font-weight: 600;
+    }
+    td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .math-display {
+      margin: 14px 0;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border-left: 3.5px solid var(--accent);
+      border-radius: 4px;
+      overflow-x: auto;
+      page-break-inside: avoid;
+    }
+    .diagram-box {
+      margin: 20px 0 26px 0;
+      padding: 16px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      page-break-inside: avoid;
+    }
+    .diagram-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    figure {
+      margin: 20px 0 24px 0;
+      text-align: center;
+      background: #f8fafc;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      page-break-inside: avoid;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 5px;
+      border: 1px solid #334155;
+    }
+    figcaption {
+      margin-top: 8px;
+      font-size: 12.6px;
+      color: var(--muted);
+      font-style: italic;
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 12.5px; }
+      .report-page { box-shadow: none; border: 0; padding: 12px 18px; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="report-page">
+    <h1>VHS ARCHIVE: Real-Time Retro-3D & Physically Inspired Rendering Architecture in OpenGL 3.3 Core</h1>
+<p><strong>Technical Specification & Computer Graphics Engineering Report</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Property</th><th>Specification</th></tr></thead><tbody>
+<tr><td><strong>Project Title</strong></td><td>VHS Archive — Multi-Pipeline 3D Horror Anthology & Engine</td></tr>
+<tr><td><strong>Graphics API</strong></td><td>OpenGL 3.3 Core Profile (<code>GL_CONTEXT_PROFILE_CORE</code>)</td></tr>
+<tr><td><strong>Shading Language</strong></td><td>GLSL <code>#version 330 core</code> (8 Specialized Shader Programs)</td></tr>
+<tr><td><strong>Host Runtime & Bindings</strong></td><td>Python 3.11, PyOpenGL 3.1+, NumPy, SDL2 / Pygame 2.6</td></tr>
+<tr><td><strong>Framebuffer Architecture</strong></td><td>Dual-Pass Offscreen FBO (<code>GL_RGBA8</code> + <code>GL_DEPTH_COMPONENT24</code>) with Bufferless Fullscreen Post-Process Triangle</td></tr>
+<tr><td><strong>Asset Pipeline</strong></td><td>100% Procedural Geometry (11-Float Interleaved VBOs), 3D Texture Arrays (<code>GL_TEXTURE_2D_ARRAY</code>), and 44.1 kHz NumPy DSP Audio</td></tr>
+<tr><td><strong>Standalone Binary</strong></td><td><code>dist/VHS_Archive.exe</code> (Win64 Standalone Executable)</td></tr>
+</tbody></table></div>
+<hr/>
+<h2>1. Executive Summary & Architectural Overview</h2>
+<p><strong>VHS Archive</strong> is a self-contained real-time 3D computer graphics engine and interactive anthology built from the ground up on the <strong>OpenGL 3.3 Core Programmable Pipeline</strong>. Rather than relying on external 3D engines, pre-baked mesh files, or disk-bound texture assets, the entire application synthesizes all 3D geometry, surface normal vectors, multi-layer material textures, lighting models, post-processing filters, and spatial audio waveforms algorithmically at startup using vectorized NumPy arrays and custom GLSL 330 Core shaders.</p>
+<p>The primary graphics engineering objective of the project is to implement and contrast two fundamentally different real-time rendering paradigms within a unified OpenGL 3.3 architecture:</p>
+<ol>
+<li><strong>Fifth-Generation Console & Analog Video Emulation (Neo-PS1 / VHS Pipeline):</strong> Reconstructs the geometric and colorimetric constraints of 1990s fixed-point rasterizers—specifically PlayStation 1 Geometry Transformation Engine (GTE) clip-space vertex quantization, nearest-neighbor point sampling (<code>GL_NEAREST</code>), and 15-bit <span class="math-inline">\(4 \times 4\)</span> ordered Bayer matrix dithering—coupled with a multi-stage analog signal post-processor simulating magnetic tape tracking errors, lens barrel distortion, horizontal chroma smear, 35mm film grain, and Trinitron CRT RGB aperture grilles.</li>
+<li><strong>Physically Inspired Linear-Space Rendering (Realism Pipeline):</strong> Replaces low-resolution quantization with native full-resolution rendering, trilinear mipmapped texture filtering (<code>GL_LINEAR_MIPMAP_LINEAR</code>), <span class="math-inline">\(\gamma = 2.2\)</span> sRGB-to-linear input conversion, analytical room-corner ambient occlusion, multi-light Blinn-Phong specular reflection, Schlick Fresnel rim highlights, and <strong>ACES Filmic Tone Mapping</strong>.</li>
+</ol>
+<p>These pipelines drive a central interactive <strong>3D Dusk Bedroom Hub</strong> and <strong>five distinct playable game modules ("VHS Tapes")</strong>, each showcasing a specialized domain of real-time computer graphics:</p>
+<ul>
+<li><strong>3D Bedroom Hub (<code>games/hub_launcher.py</code>):</strong> Seamless runtime switching between the PS1/VHS pipeline and the linear-space ACES Realism pipeline, dynamic CRT television area light bounce, Ray-AABB 3D mouse picking on physical VHS cassette sleeves, and smooth cubic Hermite camera state transitions.</li>
+<li><strong>Tape 01 — The Backrooms (<code>games/backrooms.py</code>):</strong> <span class="math-inline">\(36 \times 36\)</span> procedural multi-zone architecture, spatial cell-based fluorescent ballast flicker, Xenon flash spotlight attenuation, and a surface-adaptive <strong>Chameleon Arachnid fragment shader</strong> that dynamically matches the color and diffuse lighting of floors, walls, and acoustic ceilings.</li>
+<li><strong>Tape 02 — Pinewoods (<code>games/forest.py</code>):</strong> Continuous <span class="math-inline">\(220\text{m} \times 220\text{m}\)</span> analytical terrain heightfield <span class="math-inline">\(h(x, z)\)</span>, dual-cone spotlight tunnel-vision falloff against near-zero nocturnal ambient lighting, and view-frustum line-of-sight static feedback.</li>
+<li><strong>Tape 03 — The House (<code>games/house.py</code>):</strong> Watertight 3-story architectural grid (<span class="math-inline">\(Y \in \{-3.2\text{m}, 0.0\text{m}, +3.2\text{m}\}\)</span>), alpha-cutout slatted louver closet doors (<code>discard</code>), 15 simultaneous point lights (handheld flickering Zippo lighter + 14 room sconces), and unified 3D multi-elevation A\* pathfinding with 3D stairwell slab line-of-sight raycasting.</li>
+<li><strong>Tape 04 — Bloodkeep (<code>games/castlevania.py</code>):</strong> Hybrid 2D raster/sprite action-platformer streamed into the OpenGL post-processing pipeline with CRT barrel distortion and RGB subpixel shadow-mask emulation.</li>
+<li><strong>Tape 05 — Nacht der Untoten (<code>games/nacht.py</code>):</strong> Two-story WWII bunker with interior/exterior fog partitioning, dynamic muzzle-flash and emerald plasma point lights, articulated hierarchical zombie limb transforms, iterative crowd separation, and 12 procedural 3D first-person weapon viewmodels.</li>
+</ul>
+<div class="diagram-box">
+<p><div class="diagram-title">Figure 0: End-to-End OpenGL 3.3 Core Dual-Pass Framebuffer &amp; Shader Pipeline Architecture</div></p>
+<p><svg viewBox="0 0 980 280" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Inter, sans-serif"></p>
+<p><defs></p>
+<p><linearGradient id="cpuGrad" x1="0" y1="0" x2="0" y2="1"></p>
+<p><stop offset="0%" stop-color="#1e293b"/></p>
+<p><stop offset="100%" stop-color="#0f172a"/></p>
+<p></linearGradient></p>
+<p><linearGradient id="pass1Grad" x1="0" y1="0" x2="0" y2="1"></p>
+<p><stop offset="0%" stop-color="#1e3a8a"/></p>
+<p><stop offset="100%" stop-color="#172554"/></p>
+<p></linearGradient></p>
+<p><linearGradient id="pass2Grad" x1="0" y1="0" x2="0" y2="1"></p>
+<p><stop offset="0%" stop-color="#4c1d95"/></p>
+<p><stop offset="100%" stop-color="#2e1065"/></p>
+<p></linearGradient></p>
+<p><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"></p>
+<p><path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/></p>
+<p></marker></p>
+<p></defs></p>
+<p><!-- Stage 1: CPU --></p>
+<p><rect x="12" y="14" width="280" height="252" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/></p>
+<p><text x="152" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">CPU STAGE (PYTHON 3.11 + NUMPY)</text></p>
+<p><rect x="26" y="48" width="252" height="44" rx="5" fill="url(#cpuGrad)"/></p>
+<p><text x="152" y="67" text-anchor="middle" font-size="11" font-weight="600" fill="#f8fafc">Procedural Mesh &amp; Model Builders</text></p>
+<p><text x="152" y="83" text-anchor="middle" font-size="9.5" fill="#94a3b8">11-Float Interleaved VBOs (44-Byte Stride)</text></p>
+<p><rect x="26" y="102" width="252" height="44" rx="5" fill="url(#cpuGrad)"/></p>
+<p><text x="152" y="121" text-anchor="middle" font-size="11" font-weight="600" fill="#f8fafc">Procedural RGBA Texture Synthesizer</text></p>
+<p><text x="152" y="137" text-anchor="middle" font-size="9.5" fill="#94a3b8">29 Material Layers (64x64 PS1 / 256x256 HD)</text></p>
+<p><rect x="26" y="156" width="252" height="44" rx="5" fill="url(#cpuGrad)"/></p>
+<p><text x="152" y="175" text-anchor="middle" font-size="11" font-weight="600" fill="#f8fafc">Row-Major Matrix &amp; Spatial Engine</text></p>
+<p><text x="152" y="191" text-anchor="middle" font-size="9.5" fill="#94a3b8">M, V, P + 3D A* NavGrid + Ray-AABB Picking</text></p>
+<p><rect x="26" y="210" width="252" height="44" rx="5" fill="url(#cpuGrad)"/></p>
+<p><text x="152" y="229" text-anchor="middle" font-size="11" font-weight="600" fill="#f8fafc">2D Pygame RGBA Overlay Surface</text></p>
+<p><text x="152" y="245" text-anchor="middle" font-size="9.5" fill="#94a3b8">640x360 Camcorder OSD / Sprites / Pause UI</text></p>
+<p><!-- Stage 2: OpenGL Pass 1 --></p>
+<p><rect x="332" y="14" width="310" height="252" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/></p>
+<p><text x="487" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">OPENGL PASS 1: OFFSCREEN SCENE FBO</text></p>
+<p><rect x="348" y="48" width="278" height="46" rx="5" fill="url(#pass1Grad)"/></p>
+<p><text x="487" y="67" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff">WORLD_VERT_SRC (GLSL 330 Core)</text></p>
+<p><text x="487" y="83" text-anchor="middle" font-size="9.5" fill="#bfdbfe">MVP + PS1 Clip-Space Vertex Snap + Jitter</text></p>
+<p><rect x="348" y="104" width="278" height="44" rx="5" fill="url(#pass1Grad)"/></p>
+<p><text x="487" y="123" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff">GL_TEXTURE_2D_ARRAY (Unit 0)</text></p>
+<p><text x="487" y="139" text-anchor="middle" font-size="9.5" fill="#bfdbfe">GL_NEAREST (Retro) / GL_LINEAR_MIPMAP_LINEAR</text></p>
+<p><rect x="348" y="158" width="278" height="46" rx="5" fill="url(#pass1Grad)"/></p>
+<p><text x="487" y="177" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff">6 Scene Fragment Shaders</text></p>
+<p><text x="487" y="193" text-anchor="middle" font-size="9.5" fill="#bfdbfe">Multi-Light / Chameleon Camo / Bayer / ACES</text></p>
+<p><rect x="348" y="214" width="278" height="40" rx="5" fill="#1d4ed8"/></p>
+<p><text x="487" y="232" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff">LowResFBO (Offscreen Render Target)</text></p>
+<p><text x="487" y="246" text-anchor="middle" font-size="9.5" fill="#dbeafe">GL_RGBA8 Color + GL_DEPTH_COMPONENT24</text></p>
+<p><!-- Stage 3: OpenGL Pass 2 --></p>
+<p><rect x="682" y="14" width="286" height="252" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/></p>
+<p><text x="825" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">OPENGL PASS 2: POST-PROCESSING</text></p>
+<p><rect x="698" y="48" width="254" height="46" rx="5" fill="url(#pass2Grad)"/></p>
+<p><text x="825" y="67" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff">POST_VERT_SRC (Bufferless Triangle)</text></p>
+<p><text x="825" y="83" text-anchor="middle" font-size="9.5" fill="#ddd6fe">Procedural [-1, 3] Clip Triangle via gl_VertexID</text></p>
+<p><rect x="698" y="106" width="254" height="44" rx="5" fill="url(#pass2Grad)"/></p>
+<p><text x="825" y="125" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff">OverlayTexture (Unit 1)</text></p>
+<p><text x="825" y="141" text-anchor="middle" font-size="9.5" fill="#ddd6fe">Zero-Alloc glTexSubImage2D RGBA Stream</text></p>
+<p><rect x="698" y="162" width="254" height="46" rx="5" fill="url(#pass2Grad)"/></p>
+<p><text x="825" y="181" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff">POST_FRAG_SRC (6 Signal Profiles)</text></p>
+<p><text x="825" y="197" text-anchor="middle" font-size="9.5" fill="#ddd6fe">Lens Warp + Tracking + Chroma + CRT Mask</text></p>
+<p><rect x="698" y="218" width="254" height="36" rx="5" fill="#6d28d9"/></p>
+<p><text x="825" y="241" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Default Framebuffer 0 (SwapBuffers)</text></p>
+<p><!-- Arrows --></p>
+<p><line x1="278" y1="70" x2="346" y2="70" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/></p>
+<p><line x1="278" y1="124" x2="346" y2="124" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/></p>
+<p><line x1="278" y1="178" x2="346" y2="78" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/></p>
+<p><line x1="487" y1="94" x2="487" y2="156" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/></p>
+<p><line x1="487" y1="204" x2="487" y2="212" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/></p>
+<p><line x1="626" y1="234" x2="696" y2="185" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/></p>
+<p><line x1="278" y1="232" x2="696" y2="128" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/></p>
+<p><line x1="825" y1="94" x2="825" y2="160" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/></p>
+<p><line x1="825" y1="150" x2="825" y2="160" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/></p>
+<p><line x1="825" y1="208" x2="825" y2="216" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/></p>
+<p></svg></p>
+<p></div></p>
+<hr/>
+<h2>2. OpenGL 3.3 Core Programmable Pipeline & Buffer Architecture</h2>
+<h3>2.1 Context Initialization & State Configuration</h3>
+<p>In <code>engine/gl_core.py</code> (<code>DisplayManager</code>), the OpenGL context is explicitly constrained to the <strong>OpenGL 3.3 Core Profile</strong> prior to window creation via SDL2/Pygame attributes:</p>
+<div class="code-wrap"><div class="code-lang">PYTHON</div><pre><code>pygame.display.gl_set_attribute(pygame.GL_CONTEXT_MAJOR_VERSION, 3)
+pygame.display.gl_set_attribute(pygame.GL_CONTEXT_MINOR_VERSION, 3)
+pygame.display.gl_set_attribute(pygame.GL_CONTEXT_PROFILE_MASK, pygame.GL_CONTEXT_PROFILE_CORE)
+pygame.display.gl_set_attribute(pygame.GL_DEPTH_SIZE, 24)
+pygame.display.gl_set_attribute(pygame.GL_DOUBLEBUFFER, 1)
+</code></pre></div>
+<p>Using the Core Profile strips all deprecated fixed-function pipeline state (<code>glBegin</code>/<code>glEnd</code>, fixed matrix stacks, built-in lighting attributes), requiring every geometric primitive and screen-space quad to be dispatched through explicit <strong>Vertex Array Objects (VAOs)</strong>, <strong>Vertex Buffer Objects (VBOs)</strong>, and compiled <strong>GLSL 330 Core</strong> shader programs.</p>
+<h3>2.2 Unified 11-Float Interleaved Vertex Layout (44-Byte Stride)</h3>
+<p>A central architectural optimization of the engine is its unified <strong>11-float interleaved vertex format</strong> (<code>Mesh.FLOATS_PER_VERTEX = 11</code>, stride = <span class="math-inline">\(11 \times 4 = 44\text{ bytes}\)</span>). Instead of splitting meshes by texture or material into dozens of separate VBOs—which would incur heavy Python-to-C ctypes draw call overhead—every vertex encodes its own texture array layer index, material/zone classification, and emissive tier directly in vertex attributes <code>3</code>, <code>4</code>, and <code>5</code>:</p>
+<div class="table-wrap"><table><thead><tr><th>Location</th><th>GLSL Attribute</th><th>Components</th><th>Byte Offset</th><th>Size</th><th>Semantic Role</th></tr></thead><tbody>
+<tr><td><code>0</code></td><td><code>vec3 aPos</code></td><td><span class="math-inline">\((x, y, z)\)</span></td><td><code>0</code></td><td>12 B</td><td>Local/World-space vertex coordinates</td></tr>
+<tr><td><code>1</code></td><td><code>vec3 aNormal</code></td><td><span class="math-inline">\((n_x, n_y, n_z)\)</span></td><td><code>12</code></td><td>12 B</td><td>Unit surface normal vector for diffuse/specular lighting</td></tr>
+<tr><td><code>2</code></td><td><code>vec2 aUV</code></td><td><span class="math-inline">\((u, v)\)</span></td><td><code>24</code></td><td>8 B</td><td>2D texture coordinates (supports tiled <code>GL_REPEAT</code> <span class="math-inline">\(> 1.0\)</span>)</td></tr>
+<tr><td><code>3</code></td><td><code>float aTexLayer</code></td><td><span class="math-inline">\(l \in [0, 28]\)</span></td><td><code>32</code></td><td>4 B</td><td>Layer index sampled from <code>sampler2DArray uTexArray</code></td></tr>
+<tr><td><code>4</code></td><td><code>float aZone</code></td><td><span class="math-inline">\(z \in [0, 16]\)</span></td><td><code>36</code></td><td>4 B</td><td>Architectural zone / material ID (<code>matKind</code> / <code>rawZone</code>)</td></tr>
+<tr><td><code>5</code></td><td><code>float aEmissive</code></td><td><span class="math-inline">\(e \in [0.0, 3.0]\)</span></td><td><code>40</code></td><td>4 B</td><td>Self-illumination tier (<code>0</code>: lit, <code>1</code>: bulb/sky, <code>2</code>: CRT/plasma, <code>3</code>: LED)</td></tr>
+</tbody></table></div>
+<p>In <code>Mesh.__init__</code> (<code>engine/gl_core.py</code>), a contiguous <code>np.float32</code> array is uploaded in a single <code>glBufferData(GL_ARRAY_BUFFER, data.nbytes, data, GL_STATIC_DRAW)</code> call and bound to the VAO with six <code>glVertexAttribPointer</code> descriptors:</p>
+<div class="code-wrap"><div class="code-lang">PYTHON</div><pre><code>stride = 11 * 4  # 44 bytes per vertex
+glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, stride, ctypes.c_void_p(0))   # aPos
+glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, stride, ctypes.c_void_p(12))  # aNormal
+glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, stride, ctypes.c_void_p(24))  # aUV
+glVertexAttribPointer(3, 1, GL_FLOAT, GL_FALSE, stride, ctypes.c_void_p(32))  # aTexLayer
+glVertexAttribPointer(4, 1, GL_FLOAT, GL_FALSE, stride, ctypes.c_void_p(36))  # aZone
+glVertexAttribPointer(5, 1, GL_FLOAT, GL_FALSE, stride, ctypes.c_void_p(40))  # aEmissive
+</code></pre></div>
+<p>Because <code>aTexLayer</code>, <code>aZone</code>, and <code>aEmissive</code> travel with each vertex, an entire 3-story mansion (<code>games/house.py</code>), a <span class="math-inline">\(36 \times 36\)</span> six-zone Backrooms complex (<code>games/backrooms.py</code>), or a multi-material procedural prop/character (<code>engine/mesh_primitives.py</code>) is rendered in <strong>one single <code>glDrawArrays(GL_TRIANGLES, 0, vertex_count)</code> call</strong> with zero mid-frame texture rebinding.</p>
+<hr/>
+<h2>3. 3D Transformation Mathematics & Vertex Shader Stage (<code>WORLD_VERT_SRC</code>)</h2>
+<h3>3.1 Row-Major Matrix Formulation (<code>engine/math3d.py</code>)</h3>
+<p>All 3D transformations are constructed in Python/NumPy as row-major <span class="math-inline">\(4 \times 4\)</span> <code>float32</code> matrices and transposed on upload to OpenGL via <code>glUniformMatrix4fv(loc, 1, GL_TRUE, mat)</code>.</p>
+<ol>
+<li><strong>Model Transformation Matrix (<span class="math-inline">\(\mathbf{M}\)</span>):</strong> Combines translation <span class="math-inline">\(\mathbf{p} = (p_x, p_y, p_z)\)</span>, yaw rotation <span class="math-inline">\(\psi\)</span> about the world <span class="math-inline">\(+Y\)</span> axis, pitch rotation <span class="math-inline">\(\theta\)</span> about the local <span class="math-inline">\(+X\)</span> axis, and non-uniform scaling <span class="math-inline">\(\mathbf{s} = (s_x, s_y, s_z)\)</span> into a single analytical product <span class="math-inline">\(\mathbf{M} = \mathbf{T}(\mathbf{p})\mathbf{R}_y(\psi)\mathbf{R}_x(\theta)\mathbf{S}(\mathbf{s})\)</span>:</li>
+</ol>
+<div class="math-display">\[\mathbf{M} = \begin{bmatrix} s_x \cos\psi & s_y \sin\psi \sin\theta & s_z \sin\psi \cos\theta & p_x \\ 0 & s_y \cos\theta & -s_z \sin\theta & p_y \\ -s_x \sin\psi & s_y \cos\psi \sin\theta & s_z \cos\psi \cos\theta & p_z \\ 0 & 0 & 0 & 1 \end{bmatrix}\]</div>
+<ol>
+<li><strong>Camera View Matrix (<span class="math-inline">\(\mathbf{V}\)</span>):</strong> Given camera eye position <span class="math-inline">\(\mathbf{e}\)</span>, look target <span class="math-inline">\(\mathbf{t}\)</span>, and world up vector <span class="math-inline">\(\mathbf{u} = (0, 1, 0)\)</span>, the orthonormal camera basis <span class="math-inline">\(\{\mathbf{r}, \mathbf{u}', -\mathbf{f}\}\)</span> is computed as:</li>
+</ol>
+<div class="math-display">\[\mathbf{f} = \frac{\mathbf{t} - \mathbf{e}}{\|\mathbf{t} - \mathbf{e}\|}, \quad \mathbf{r} = \frac{\mathbf{f} \times \mathbf{u}}{\|\mathbf{f} \times \mathbf{u}\|}, \quad \mathbf{u}' = \mathbf{r} \times \mathbf{f}\]</div>
+<div class="math-display">\[\mathbf{V} = \begin{bmatrix} r_x & r_y & r_z & -\mathbf{r}\cdot\mathbf{e} \\ u'_x & u'_y & u'_z & -\mathbf{u}'\cdot\mathbf{e} \\ -f_x & -f_y & -f_z & \mathbf{f}\cdot\mathbf{e} \\ 0 & 0 & 0 & 1 \end{bmatrix}\]</div>
+<ol>
+<li><strong>Perspective Projection Matrix (<span class="math-inline">\(\mathbf{P}\)</span>):</strong> Maps the view frustum defined by vertical field-of-view <span class="math-inline">\(\alpha\)</span> (<code>fov_deg</code>), aspect ratio <span class="math-inline">\(a = W / H\)</span>, near plane <span class="math-inline">\(n\)</span>, and far plane <span class="math-inline">\(f\)</span> into OpenGL clip space <span class="math-inline">\([-w_c, w_c]^3\)</span>:</li>
+</ol>
+<div class="math-display">\[\cot_{\text{fov}} = \frac{1}{\tan(\alpha / 2)}, \quad \mathbf{P} = \begin{bmatrix} \frac{\cot_{\text{fov}}}{a} & 0 & 0 & 0 \\ 0 & \cot_{\text{fov}} & 0 & 0 \\ 0 & 0 & \frac{f + n}{n - f} & \frac{2fn}{n - f} \\ 0 & 0 & -1 & 0 \end{bmatrix}\]</div>
+<h3>3.2 PlayStation 1 GTE Clip-Space Vertex Snapping</h3>
+<p>The original Sony PlayStation (PS1) lacked a hardware floating-point rasterizer; its Geometry Transformation Engine (GTE) projected vertices onto integer screen coordinates without sub-pixel precision, causing polygon edges to visibly swim and snap across a low-resolution grid as the camera moved.</p>
+<p>In <code>WORLD_VERT_SRC</code> (<code>engine/shaders.py</code>), this hardware behavior is reproduced mathematically in clip space:</p>
+<ol>
+<li>First, the vertex position is transformed to homogeneous clip coordinates:</li>
+</ol>
+<div class="math-display">\[\mathbf{p}_{\text{clip}} = \mathbf{P} \cdot \mathbf{V} \cdot \mathbf{M} \begin{bmatrix} \mathbf{a}_{\text{pos}} \\ 1 \end{bmatrix} = (x_c, y_c, z_c, w_c)^T\]</div>
+<ol>
+<li>When <code>uVertexSnap &gt; 0.5</code> and the vertex lies safely in front of the camera (<span class="math-inline">\(w_c > 0.25\)</span>), perspective division yields Normalized Device Coordinates (NDC) <span class="math-inline">\(\mathbf{p}_{\text{ndc}} \in [-1, 1]^2\)</span>, which are quantized to a virtual integer raster resolution <span class="math-inline">\(\mathbf{S} = (S_x, S_y)\)</span> (<code>uSnapRes</code>, e.g., <span class="math-inline">\(320 \times 180\)</span>) and multiplied back by <span class="math-inline">\(w_c\)</span>:</li>
+</ol>
+<div class="math-display">\[\mathbf{p}_{\text{ndc}} = \frac{(x_c, y_c)}{w_c}, \quad \mathbf{p}_{\text{snap}} = \frac{\lfloor \mathbf{p}_{\text{ndc}} \odot \mathbf{S} + 0.5 \rfloor}{\mathbf{S}}\]</div>
+<div class="math-display">\[\beta(w_c) = \text{smoothstep}(0.25, 0.65, w_c), \quad (x'_c, y'_c) = \text{mix}(\mathbf{p}_{\text{ndc}}, \mathbf{p}_{\text{snap}}, \beta(w_c)) \cdot w_c\]</div>
+<p>The smoothstep blend factor <span class="math-inline">\(\beta(w_c)\)</span> prevents large near-plane wall triangles (where <span class="math-inline">\(w_c \to 0^+\)</span>) from violently inverting or tearing across the viewport boundary while preserving authentic PS1 vertex wobble across mid- and far-field geometry.</p>
+<div class="code-wrap"><div class="code-lang">GLSL</div><pre><code>vec4 clipPos = uProj * uView * worldPos;
+if (uVertexSnap &gt; 0.5 &amp;&amp; clipPos.w &gt; 0.25) {
+    vec2 ndc = clipPos.xy / clipPos.w;
+    vec2 snapped = floor(ndc * uSnapRes + 0.5) / uSnapRes;
+    float blend = smoothstep(0.25, 0.65, clipPos.w);
+    clipPos.xy = mix(ndc, snapped, blend) * clipPos.w;
+}
+gl_Position = clipPos;
+</code></pre></div>
+<h3>3.3 Temporal Horror Vertex Jitter</h3>
+<p>To amplify visual dread when stalker entities close in on the player, <code>WORLD_VERT_SRC</code> also implements a discrete 18 Hz pseudo-random spatial vertex displacement controlled by <code>uJitterAmt</code>:</p>
+<div class="math-display">\[\mathbf{j}(\mathbf{a}_{\text{pos}}, t) = \begin{bmatrix} \text{hash}(\mathbf{a}_{\text{pos}} + (\lfloor 18t \rfloor, 1.3, 2.1)) - 0.5 \\ \text{hash}(\mathbf{a}_{\text{pos}} + (2.7, \lfloor 18t \rfloor, 0.9)) - 0.5 \\ \text{hash}(\mathbf{a}_{\text{pos}} + (0.4, 3.1, \lfloor 18t \rfloor)) - 0.5 \end{bmatrix}, \quad \mathbf{p}_{\text{local}} = \mathbf{a}_{\text{pos}} + u_{\text{JitterAmt}} \cdot \mathbf{j}(\mathbf{a}_{\text{pos}}, t)\]</div>
+<hr/>
+<h2>4. 3D Texture Array Architecture (<code>GL_TEXTURE_2D_ARRAY</code>) & Procedural Synthesis</h2>
+<h3>4.1 Batched Sampling via <code>GL_TEXTURE_2D_ARRAY</code></h3>
+<p>Traditional 2D texture atlases suffer from two severe drawbacks in tiled architectural environments:</p>
+<ol>
+<li><strong>UV Wrapping Violation:</strong> Hardware <code>GL_REPEAT</code> cannot tile a sub-rectangle of a 2D atlas without manual <code>fract()</code> arithmetic in the fragment shader, which causes mipmap seam bleeding at tile boundaries.</li>
+<li><strong>Draw-Call Fragmentation:</strong> Binding separate <code>GL_TEXTURE_2D</code> objects per material breaks single-VAO batching.</li>
+</ol>
+<p>To solve both problems cleanly in OpenGL 3.3 Core, <code>create_texture_array</code> (<code>engine/gl_core.py</code>) uploads a 4D contiguous NumPy tensor of shape <span class="math-inline">\((N_{\text{layers}}, H, W, 4)\)</span> (<code>uint8</code> RGBA) into a single <strong><code>GL_TEXTURE_2D_ARRAY</code></strong> target via <code>glTexImage3D</code>:</p>
+<div class="code-wrap"><div class="code-lang">PYTHON</div><pre><code>tex = glGenTextures(1)
+glBindTexture(GL_TEXTURE_2D_ARRAY, tex)
+glPixelStorei(GL_UNPACK_ALIGNMENT, 1)
+glTexImage3D(
+    GL_TEXTURE_2D_ARRAY, 0, GL_RGBA8,
+    w, h, n_layers, 0,
+    GL_RGBA, GL_UNSIGNED_BYTE, arr,
+)
+</code></pre></div>
+<p>In the fragment shaders, each fragment samples its assigned material layer in <span class="math-inline">\(O(1)\)</span> hardware texture fetches using the interpolated <code>vTexLayer</code> attribute:</p>
+<div class="code-wrap"><div class="code-lang">GLSL</div><pre><code>vec4 tex = texture(uTexArray, vec3(vUV, floor(vTexLayer + 0.5)));
+if (tex.a &lt; 0.45) {
+    discard;
+}
+</code></pre></div>
+<p>Notice the alpha-test threshold (<code>if (tex.a &lt; 0.45) discard;</code>): this enables pixel-accurate <strong>alpha-cutout geometry</strong>—such as the slatted louver closet doors in <em>The House</em> that let hidden players peek out through narrow horizontal gaps, or weathered foliage and railings—while writing exact depth buffer values (<code>gl_FragDepth</code>) for opaque texels without requiring depth-sorted alpha blending.</p>
+<h3>4.2 Dual Filtering Modes (<code>GL_NEAREST</code> vs. Trilinear Mipmapped <code>GL_LINEAR</code>)</h3>
+<p><code>create_texture_array(layers_rgba, smooth=...)</code> supports two distinct texture sampling pipelines:</p>
+<ul>
+<li><strong>Retro PS1 Mode (<code>smooth=False</code>):</strong> Configures both <code>GL_TEXTURE_MIN_FILTER</code> and <code>GL_TEXTURE_MAG_FILTER</code> to <code>GL_NEAREST</code>, preserving sharp, unfiltered texel boundaries across <span class="math-inline">\(64 \times 64\)</span> procedural textures.</li>
+<li><strong>HD Realism Mode (<code>smooth=True</code>):</strong> Synthesizes <span class="math-inline">\(256 \times 256\)</span> high-detail textures (<code>build_realism_hub_textures()</code> in <code>engine/textures.py</code>), invokes <code>glGenerateMipmap(GL_TEXTURE_2D_ARRAY)</code> on the GPU, and sets <code>GL_TEXTURE_MIN_FILTER = GL_LINEAR_MIPMAP_LINEAR</code> (trilinear mipmap interpolation) and <code>GL_TEXTURE_MAG_FILTER = GL_LINEAR</code>, eliminating distant aliasing shimmer on hardwood floors and fabric weaves.</li>
+</ul>
+<hr/>
+<h2>5. Fragment Shader Illumination, Atmospheric & Colorimetric Models</h2>
+<p>The engine compiles <strong>six distinct scene fragment shaders</strong> (<code>BACKROOMS_FRAG_SRC</code>, <code>FOREST_FRAG_SRC</code>, <code>HOUSE_FRAG_SRC</code>, <code>HUB_FRAG_SRC</code>, <code>HUB_REALISM_FRAG_SRC</code>, and <code>NACHT_FRAG_SRC</code>), each tailored to the lighting and atmospheric physics of its environment.</p>
+<h3>5.1 PS1 15-Bit Ordered Bayer Dithering (<code>_PS1_DITHER_GLSL</code>)</h3>
+<p>Because the PlayStation 1 framebuffer operated in 15-bit direct color (5 bits per R, G, B channel = 32 intensity levels), smooth Gouraud lighting gradients would exhibit harsh Mach banding unless broken up by a hardware <span class="math-inline">\(4 \times 4\)</span> ordered Bayer dither matrix. All five retro scene fragment shaders incorporate <code>ps1Dither(col, gl_FragCoord.xy, uDitherLevels)</code>:</p>
+<div class="math-display">\[\mathbf{B}_{4\times 4} = \frac{1}{16}\begin{bmatrix} 0 & 8 & 2 & 10 \\ 12 & 4 & 14 & 6 \\ 3 & 11 & 1 & 9 \\ 15 & 7 & 13 & 5 \end{bmatrix} - 0.5\]</div>
+<p>For a fragment at screen pixel <span class="math-inline">\((x, y)\)</span> and quantization depth <span class="math-inline">\(L\)</span> (<code>uDitherLevels</code>, ranging from <span class="math-inline">\(22.0\)</span> at <span class="math-inline">\(320 \times 180\)</span> to <span class="math-inline">\(32.0\)</span> at <span class="math-inline">\(800 \times 450\)</span>), the quantized color <span class="math-inline">\(\mathbf{c}_{\text{out}}\)</span> is computed as:</p>
+<div class="math-display">\[d(x, y) = \frac{\mathbf{B}_{4\times 4}[y \bmod 4,\; x \bmod 4]}{L}, \quad \mathbf{c}_{\text{out}} = \frac{\lfloor \text{clamp}(\mathbf{c}_{\text{in}} + d(x, y), 0, 1) \cdot L + 0.5 \rfloor}{L}\]</div>
+<h3>5.2 Multi-Light Half-Lambert Wrap Diffuse & Non-Linear Exponential Fog</h3>
+<p>Standard Lambertian reflectance <span class="math-inline">\(\max(\mathbf{N} \cdot \mathbf{L}, 0)\)</span> drops abruptly to zero on surfaces perpendicular or facing away from a point light, which in unlit indoor corridors destroys spatial readability without expensive global illumination bounce passes. The retro fragment shaders solve this using a <strong>Half-Lambert Wrapped Diffuse</strong> formulation paired with quadratic distance attenuation:</p>
+<div class="math-display">\[D_{\text{wrap}}(\mathbf{N}, \mathbf{L}) = \alpha \max(\mathbf{N} \cdot \mathbf{L}, 0) + (1 - \alpha), \quad A(d) = \frac{1}{1 + k_1 d + k_2 d^2}\]</div>
+<p>where <span class="math-inline">\(\alpha \in [0.60, 0.75]\)</span> controls the directional wrap ratio. Across all 3D environments, depth cues and draw-distance horizons are unified by a non-linear exponential distance fog curve evaluated on the Euclidean camera distance <span class="math-inline">\(d_{\text{cam}} = \|\mathbf{p}_{\text{cam}} - \mathbf{p}_{\text{world}}\|\)</span>:</p>
+<div class="math-display">\[f_{\text{fog}} = \exp\left(-\left(d_{\text{cam}} \cdot \rho_{\text{fog}}\right)^{\gamma_{\text{fog}}}\right), \quad \mathbf{c}_{\text{fogged}} = \text{mix}(\mathbf{c}_{\text{fog}}, \mathbf{c}_{\text{lit}}, \text{clamp}(f_{\text{fog}}, 0, 1))\]</div>
+<p>where <span class="math-inline">\(\gamma_{\text{fog}} \in [1.40, 1.65]\)</span> produces a steeper, more atmospheric mid-distance transition than classic linear or first-order exponential fog. Foreground 3D viewmodels (the handheld Xenon flash camera in <em>The Backrooms</em>, the Zippo metal lighter in <em>The House</em>, and the 12 firearms in <em>Nacht der Untoten</em>) are tagged via <code>vZone</code> and explicitly bypass the fog stage so held equipment remains crisp against dense environmental haze.</p>
+<h3>5.3 Physically Inspired Linear-Space Pipeline (<code>HUB_REALISM_FRAG_SRC</code>)</h3>
+<p>When the player inspects the wall poster in the Bedroom Hub (or selects Realism mode), the engine switches to <code>HUB_REALISM_FRAG_SRC</code> (<code>engine/shaders.py</code>, lines 605–737). This shader implements a modern photographic shading pipeline:</p>
+<ol>
+<li><strong>sRGB-to-Linear Input Conversion:</strong> Procedural textures are linearized before lighting calculations so energy addition obeys physical superposition:</li>
+</ol>
+<div class="math-display">\[\mathbf{c}_{\text{albedo}} = \max(\mathbf{c}_{\text{tex}}, \mathbf{0})^{2.2}\]</div>
+<ol>
+<li><strong>Analytical Room-Corner Contact Ambient Occlusion:</strong> For the <span class="math-inline">\(5.8\text{m} \times 2.85\text{m} \times 5.0\text{m}\)</span> bedroom volume, proximity to the six bounding planes is evaluated analytically per fragment via smoothstep distance fields (<span class="math-inline">\(d_x, d_y, d_z\)</span>), darkening wall-floor and wall-ceiling creases without requiring a separate SSAO pass:</li>
+</ol>
+<div class="math-display">\[\text{AO}(\mathbf{p}) = \left(0.78 + 0.22\,\text{smoothstep}(0, 0.48, d_x)\right)\left(0.78 + 0.22\,\text{smoothstep}(0, 0.48, d_z)\right)\left(0.76 + 0.24\,\text{smoothstep}(0, 0.32, d_y)\right)\]</div>
+<ol>
+<li><strong>4-Source Blinn-Phong Specular & Fresnel Rim Shading:</strong> Evaluates four distinct light sources in linear space:</li>
+</ol>
+<ul>
+<li>East Window Twilight Hemisphere + Directional Golden Dusk Sun (<code>uSunDir</code>)</li>
+<li>2700K Warm Tungsten Bedside Desk Lamp (<code>uLampPos</code>)</li>
+<li>Soft Warm Overhead Ceiling Fill Light (<span class="math-inline">\(\mathbf{p}_{\text{ceil}} = (2.90, 2.72, 2.50)\)</span>)</li>
+<li>Dynamic Colored CRT Television Area Light (<code>uTvPos</code>, <code>uTvColor</code>) that changes hue in real time as the user hovers across different VHS tapes!</li>
+</ul>
+<p>For each light <span class="math-inline">\(i\)</span> with normalized light vector <span class="math-inline">\(\mathbf{L}_i\)</span> and view vector <span class="math-inline">\(\mathbf{V}\)</span>, the Blinn-Phong half-vector <span class="math-inline">\(\mathbf{H}_i = \frac{\mathbf{L}_i + \mathbf{V}}{\|\mathbf{L}_i + \mathbf{V}\|}\)</span> drives material-specific specular exponents (<span class="math-inline">\(s = 72.0\)</span> for glossy glass/CRT/metal <code>matKind == 2</code>, <span class="math-inline">\(s = 28.0\)</span> for satin wood <code>matKind == 1</code>, and <span class="math-inline">\(s = 8.0\)</span> for matte fabric/plaster <code>matKind == 0</code>), supplemented by a 4th-power Fresnel grazing term:</p>
+<div class="math-display">\[\mathbf{I}_{\text{spec}} = \sum_{i} \mathbf{C}_i A_i(d_i) \max(\mathbf{N} \cdot \mathbf{H}_i, 0)^s \cdot k_{\text{spec}} + \mathbf{C}_{\text{fres}} (1 - \max(\mathbf{N}\cdot\mathbf{V}, 0))^4 k_{\text{spec}}\]</div>
+<ol>
+<li><strong>ACES Filmic Tone Mapping & Gamma Encoding:</strong> The high-dynamic-range linear radiance <span class="math-inline">\(\mathbf{L}_{\text{hdr}} = (\mathbf{c}_{\text{albedo}} \odot \mathbf{I}_{\text{diff}} + \mathbf{I}_{\text{spec}}) \cdot \text{AO}(\mathbf{p})\)</span> is mapped to displayable <span class="math-inline">\([0, 1]^3\)</span> luminance via Krzysztof Narkowicz's rational polynomial approximation of the Academy Color Encoding System (ACES) RRT+ODT curve, followed by <span class="math-inline">\(\gamma = 1/2.2\)</span> sRGB output encoding:</li>
+</ol>
+<div class="math-display">\[\text{ACES}(\mathbf{x}) = \text{clamp}\left(\frac{\mathbf{x} \odot (2.51\mathbf{x} + 0.03)}{\mathbf{x} \odot (2.43\mathbf{x} + 0.59) + 0.14}, 0.0, 1.0\right), \quad \mathbf{c}_{\text{final}} = \left(\text{ACES}(1.12\,\mathbf{L}_{\text{hdr}})\right)^{1/2.2}\]</div>
+<figure><img src="report_assets/v5_hub_realism.png" alt="Comparison: Classic PS1/VHS Bedroom Hub vs. Linear-Space ACES Realism Bedroom Hub"/><figcaption>Figure 1: The Bedroom Hub rendered through the Native HD Linear-Space ACES Realism pipeline (<code>HUB_REALISM_FRAG_SRC</code>), showing analytical corner ambient occlusion, Blinn-Phong specular reflections on the hardwood floor, Fresnel glass reflection on the CRT screen, and zero PS1 dithering.</figcaption></figure>
+<h3>5.4 Surface-Adaptive Chameleon Arachnid Camouflage (<code>BACKROOMS_FRAG_SRC</code>)</h3>
+<p>In <strong>Tape 01: The Backrooms</strong>, the 8-legged arachnid stalker (<code>rawZone == 8</code>) can transition seamlessly between walking on the damp carpet floor (<code>uStalkerSurface = 0</code>), climbing vertical wallpapered/concrete walls (<code>uStalkerSurface = 1</code>), and clinging upside-down to the acoustic ceiling tiles (<code>uStalkerSurface = 2</code>).</p>
+<p>A naive camouflage shader that only tinted the monster's albedo to match the zone's wall color would fail visually whenever the spider climbed onto the ceiling or floor:</p>
+<ol>
+<li>Backrooms ceilings have a different base color than walls and carpets.</li>
+<li>Upward-facing floors (<span class="math-inline">\(\mathbf{N} = (0, 1, 0)\)</span>), vertical walls (<span class="math-inline">\(\mathbf{N} \perp Y\)</span>), and downward-facing ceilings (<code>isCeiling</code> constant diffuse <span class="math-inline">\(0.34\)</span>) receive completely different diffuse irradiance from the <span class="math-inline">\(6.0\text{m}\)</span> procedural grid of overhead fluorescent ceiling ballasts (<code>for dx in -1..1, dz in -1..1</code>). Furthermore, the spider's curved 3D body limbs have normals pointing in all directions, which would cause self-shading silhouettes against a flat ceiling.</li>
+</ol>
+<p>To achieve true optical camouflage, <code>BACKROOMS_FRAG_SRC</code> (<code>engine/shaders.py</code>, lines 245–287) combines a CPU-side per-zone 3-surface color lookup (<code>ZONE_SURFACE_CAMO[zone] = (floor_rgb, wall_rgb, ceil_rgb)</code> uploaded to <code>uStalkerTint</code>) with a <strong>fragment-level virtual surface irradiance solver</strong>:</p>
+<div class="code-wrap"><div class="code-lang">GLSL</div><pre><code>// Recompute exact lighting of the surface the arachnid is clinging to
+vec3 surfLight = zoneAmbient(zone) + vec3(uAmbientBoost * 0.55);
+for (int dx = -1; dx &lt;= 1; dx++) {
+    for (int dz = -1; dz &lt;= 1; dz++) {
+        vec2 nCell = baseCell + vec2(float(dx), float(dz));
+        vec3 lightPos = vec3(nCell.x * LIGHT_SPACING + 4.5, ceilY - 0.12, nCell.y * LIGHT_SPACING + 4.5);
+        vec3 toLight = lightPos - vWorldPos;
+        float dist = length(toLight);
+        vec3 L = toLight / max(dist, 0.001);
+        float sDiff;
+        if (uStalkerSurface == 2) {
+            sDiff = 0.34; // Exact same diffuse factor as Backrooms ceiling tiles!
+        } else if (uStalkerSurface == 1) {
+            sDiff = 0.52; // Matches vertical wall panels cleanly
+        } else {
+            sDiff = max(L.y, 0.0) * 0.75 + 0.25; // Matches flat floor upward normal (0,1,0)
+        }
+        float atten = 1.0 / (1.0 + 0.14 * dist + 0.052 * dist * dist);
+        surfLight += zTint * sDiff * atten * lightFlicker(nCell) * 1.42;
+    }
+}
+float shimmer = 0.97 + 0.03 * sin(vWorldPos.x * 8.0 + vWorldPos.z * 8.0 + uTime * 2.2);
+vec3 camoBody = uStalkerTint * surfLight * shimmer;
+vec3 bodyCol = mix(darkBody, camoBody, effCamo);
+</code></pre></div>
+<p>When the player fires the <strong>Xenon Camera Flash</strong> (<code>uFlashBurst</code>), the effective camouflage coefficient <span class="math-inline">\(c_{\text{eff}} = \text{clamp}(u_{\text{StalkerCamo}}(1 - 1.55\,u_{\text{FlashBurst}}), 0.0, 0.96)\)</span> collapses to zero, exposing the dark exoskeleton and flaring the arachnid's multi-eye cluster (<code>isEye</code> luminance threshold) at <span class="math-inline">\(1.8\times\)</span> intensity.</p>
+<figure><img src="report_assets/v5p_backrooms_ceiling_camo.png" alt="Backrooms Ceiling Camouflage & Arachnid Stalker"/><figcaption>Figure 2: Tape 01 (The Backrooms) demonstrating the Surface-Adaptive Chameleon shader (<code>BACKROOMS_FRAG_SRC</code>). Clinging inverted to the acoustic ceiling (<code>uStalkerSurface == 2</code>), the 8-legged arachnid evaluates the ceiling's exact <span class="math-inline">\(0.34\)</span> diffuse ballast irradiance and gray-beige acoustic tile tint, rendering it nearly invisible except for a faint spatial shimmer until exposed by the Xenon flash.</figcaption></figure>
+<h3>5.5 Dual-Cone Flashlight Tunnel Vision (<code>FOREST_FRAG_SRC</code>)</h3>
+<p>In <strong>Tape 02: Pinewoods</strong>, ambient moonlight is suppressed to near pitch-black (<span class="math-inline">\(\mathbf{I}_{\text{amb}} = (0.005, 0.006, 0.009)\)</span>) so navigation relies entirely on the player's directional handheld flashlight (<code>uFlashPos</code>, <code>uFlashDir</code>). To avoid a harsh circular cut-off while maintaining claustrophobic peripheral darkness, the spotlight intensity is modeled as the maximum of a tight high-intensity core cone and a softer wide penumbra cone based on <span class="math-inline">\(\cos\theta = \frac{\mathbf{p}_{\text{world}} - \mathbf{p}_{\text{flash}}}{\|\mathbf{p}_{\text{world}} - \mathbf{p}_{\text{flash}}\|} \cdot \hat{\mathbf{d}}_{\text{flash}}\)</span>:</p>
+<div class="math-display">\[S_{\text{inner}}(\cos\theta) = \text{smoothstep}(0.905, 0.972, \cos\theta), \quad S_{\text{outer}}(\cos\theta) = 0.42\,\text{smoothstep}(0.825, 0.920, \cos\theta)\]</div>
+<div class="math-display">\[I_{\text{spot}}(\mathbf{p}) = 4.55\,u_{\text{FlashPower}} \cdot \max(S_{\text{inner}}, S_{\text{outer}}) \cdot \frac{\max(\mathbf{N} \cdot (-\hat{\mathbf{L}}), 0.18)}{1 + 0.028d + 0.0068d^2}\]</div>
+<figure><img src="report_assets/v5p_forest_clean_static.png" alt="Pinewoods Dual-Cone Tunnel Vision Flashlight & Readable Analog Snow"/><figcaption>Figure 3: Tape 02 (Pinewoods) combining <code>FOREST_FRAG_SRC</code> dual-cone spotlight attenuation with Mode 2 (35mm Film) post-processing and translucent analog snow interference while staring at Slenderman.</figcaption></figure>
+<hr/>
+<h2>6. Dual-Pass Offscreen FBO & Multi-Mode Post-Processing Pipeline</h2>
+<h3>6.1 Offscreen <code>LowResFBO</code> & Aspect-Adaptive Internal Scaling</h3>
+<p>To render authentic low-resolution pixel geometry while outputting to arbitrary modern desktop displays (1080p, 1440p, 4K, or 21:9 ultrawide) with crisp UI overlays, <code>PostProcessor</code> (<code>engine/gl_core.py</code>) decouples the <strong>3D internal scene resolution</strong> from the <strong>native display viewport</strong>:</p>
+<ol>
+<li><strong>Pass 1 (<code>PostProcessor.begin_scene</code>):</strong> Binds <code>LowResFBO</code>, an OpenGL Framebuffer Object (<code>glGenFramebuffers</code>) equipped with:</li>
+</ol>
+<ul>
+<li>Color Attachment 0 (<code>GL_COLOR_ATTACHMENT0</code>): A 2D <code>GL_RGBA8</code> texture configured with <code>GL_NEAREST</code> minification and magnification filters (or <code>GL_LINEAR</code> in Realism mode) and <code>GL_CLAMP_TO_EDGE</code>.</li>
+<li>Depth Attachment (<code>GL_DEPTH_ATTACHMENT</code>): A 24-bit hardware renderbuffer (<code>glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT24, w, h)</code>).</li>
+<li>The internal width <span class="math-inline">\(W_{\text{int}}\)</span> is dynamically scaled to match the active window aspect ratio <span class="math-inline">\(a = W_{\text{win}} / H_{\text{win}}\)</span> for any chosen vertical preset <span class="math-inline">\(H_{\text{int}} \in \{360, 450, 270, 180, H_{\text{win}}\}\)</span>, eliminating horizontal stretching on non-16:9 monitors:</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>Resolution Preset Label</th><th>Target Vertical <span class="math-inline">\(H_{\text{int}}\)</span></th><th>16:9 Internal FBO Size</th><th>GTE Snap Grid <span class="math-inline">\(\mathbf{S}\)</span> (<code>uSnapRes</code>)</th><th>Bayer Quantization <span class="math-inline">\(L\)</span> (<code>uDitherLevels</code>)</th></tr></thead><tbody>
+<tr><td><code>640x360 (STANDARD)</code> <em>(Default)</em></td><td><code>360 px</code></td><td><span class="math-inline">\(640 \times 360\)</span></td><td><span class="math-inline">\((320.0, 180.0)\)</span></td><td><span class="math-inline">\(30.0\)</span></td></tr>
+<tr><td><code>800x450 (SHARP)</code></td><td><code>450 px</code></td><td><span class="math-inline">\(800 \times 450\)</span></td><td><span class="math-inline">\((384.0, 216.0)\)</span></td><td><span class="math-inline">\(32.0\)</span></td></tr>
+<tr><td><code>480x270 (RETRO)</code></td><td><code>270 px</code></td><td><span class="math-inline">\(480 \times 270\)</span></td><td><span class="math-inline">\((220.0, 124.0)\)</span></td><td><span class="math-inline">\(26.0\)</span></td></tr>
+<tr><td><code>320x180 (LO-FI)</code></td><td><code>180 px</code></td><td><span class="math-inline">\(320 \times 180\)</span></td><td><span class="math-inline">\((160.0, 90.0)\)</span></td><td><span class="math-inline">\(22.0\)</span></td></tr>
+<tr><td><code>NATIVE FULL-RES</code></td><td><span class="math-inline">\(H_{\text{win}}\)</span></td><td><span class="math-inline">\(W_{\text{win}} \times H_{\text{win}}\)</span></td><td><span class="math-inline">\((480.0, 270.0)\)</span></td><td><span class="math-inline">\(32.0\)</span></td></tr>
+</tbody></table></div>
+<ol>
+<li><strong>Pass 2 (<code>PostProcessor.present</code>):</strong> Unbinds the FBO (<code>glBindFramebuffer(GL_FRAMEBUFFER, 0)</code>), restores the full native viewport <code>glViewport(0, 0, win_w, win_h)</code>, disables depth testing (<code>glDisable(GL_DEPTH_TEST)</code>), binds the FBO color texture to <code>GL_TEXTURE0</code> (<code>uSceneTex</code>) and the 2D HUD overlay texture to <code>GL_TEXTURE1</code> (<code>uOverlayTex</code>), and executes <code>POST_VERT_SRC</code> + <code>POST_FRAG_SRC</code>.</li>
+</ol>
+<h3>6.2 Bufferless Fullscreen Triangle (<code>POST_VERT_SRC</code>)</h3>
+<p>Rather than allocating a 4-vertex/6-index VBO for the fullscreen post-processing quad—which introduces a diagonal shared-edge rasterization seam across the center of the screen where GPU <span class="math-inline">\(2 \times 2\)</span> fragment quads get partially masked—<code>POST_VERT_SRC</code> binds an empty VAO (<code>self.dummy_vao</code>) and generates a single oversized clip-space triangle <span class="math-inline">\([-1, 3] \times [-1, 3]\)</span> procedurally from the built-in <code>gl_VertexID</code> register (<code>glDrawArrays(GL_TRIANGLES, 0, 3)</code>):</p>
+<div class="code-wrap"><div class="code-lang">GLSL</div><pre><code>#version 330 core
+out vec2 vUV;
+void main() {
+    vec2 verts[3] = vec2[3](
+        vec2(-1.0, -1.0),
+        vec2( 3.0, -1.0),
+        vec2(-1.0,  3.0)
+    );
+    vec2 p = verts[gl_VertexID];
+    vUV = p * 0.5 + 0.5;
+    gl_Position = vec4(p, 0.0, 1.0);
+}
+</code></pre></div>
+<p>The GPU hardware clipper trivially trims the triangle to the <span class="math-inline">\([-1, 1]^2\)</span> NDC viewport with <span class="math-inline">\(100\%\)</span> <span class="math-inline">\(2 \times 2\)</span> quad occupancy and zero VBO memory traffic.</p>
+<h3>6.3 Streaming 2D HUD & Pause Menu Compositing (<code>OverlayTexture</code>)</h3>
+<p>All 2D on-screen displays (camcorder <code>REC</code> timestamps, battery meters, compasses, crosshairs, Castlevania pixel sprites, and translucent pause menus) are rendered onto a <span class="math-inline">\(640 \times 360\)</span> 32-bit <code>SRCALPHA</code> Pygame surface (<code>OverlayTexture.surface</code>) and streamed each frame into pre-allocated GPU texture memory via <code>glTexSubImage2D</code>:</p>
+<div class="code-wrap"><div class="code-lang">PYTHON</div><pre><code>raw = self._tobytes(self.surface, &quot;RGBA&quot;, True)  # True = vertical flip to OpenGL bottom-left origin
+glBindTexture(GL_TEXTURE_2D, self.tex)
+glPixelStorei(GL_UNPACK_ALIGNMENT, 1)
+glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, self.w, self.h, GL_RGBA, GL_UNSIGNED_BYTE, raw)
+</code></pre></div>
+<p>Because <code>uOverlayTex</code> is composited <strong>inside <code>POST_FRAG_SRC</code> after radial lens distortion</strong> (using the warped coordinates <code>wuv</code>), the camcorder OSD curves authentically along the CRT glass and inherits subtle RGB chromatic fringing (<code>±0.0011</code> UV shift on R and B channels in Modes 0 and 1), embedding the UI inside the video signal rather than floating flat on top of it.</p>
+<h3>6.4 Mathematical Breakdown of the 6 Post-Processing Profiles (<code>POST_FRAG_SRC</code>)</h3>
+<p>Each VHS tape automatically selects its signature post-processing filter (<code>uFilterMode</code>), which can also be inspected or cycled in Dev Mode:</p>
+<div class="table-wrap"><table><thead><tr><th>Mode ID</th><th>Sanitized Filter Name</th><th>Default Target Module</th><th>Lens Warp <span class="math-inline">\(k\)</span></th><th>Chromatic Shift <span class="math-inline">\(\Delta u\)</span></th><th>Signature Signal Processing Stages</th></tr></thead><tbody>
+<tr><td><strong>Mode 0</strong></td><td><code>BODYCAM TAPE</code></td><td>Tape 01: The Backrooms</td><td><code>0.11</code></td><td><code>0.0016</code></td><td>Wide-angle fisheye barrel warp, 3-tap horizontal blur (<span class="math-inline">\(10\%\)</span>), scanline modulation, cool bodycam tint <span class="math-inline">\((0.97, 0.99, 1.02)\)</span></td></tr>
+<tr><td><strong>Mode 1</strong></td><td><code>ANALOG VHS</code></td><td>Bedroom Hub & Tape 03: The House</td><td><code>0.14</code></td><td><code>0.0024</code></td><td>Curved VHS TV glass, rolling tracking bar + bottom head-switching noise (<span class="math-inline">\(y < 0.018\)</span>), 3-tap chroma smear (<span class="math-inline">\(20\%\)</span>) + warm highlight halation, random white tape dropout specks, warm S-curve contrast</td></tr>
+<tr><td><strong>Mode 2</strong></td><td><code>35MM FILM</code></td><td>Tape 02: Pinewoods</td><td><code>0.00</code> <em>(Flat)</em></td><td><code>0.0000</code></td><td>Dual-scale organic 35mm silver-halide film grain (<span class="math-inline">\(55\%\)</span> fine + <span class="math-inline">\(45\%\)</span> coarse), <span class="math-inline">\(28\%\)</span> luminance desaturation, cold teal-shadow color grade <span class="math-inline">\((0.95, 1.00, 1.05)\)</span>, zero scanlines</td></tr>
+<tr><td><strong>Mode 3</strong></td><td><code>ARCADE CRT</code></td><td>Tape 04: Bloodkeep</td><td><code>0.13</code></td><td><code>0.0010</code></td><td>Trinitron CRT glass curvature, <span class="math-inline">\(180\)</span>-line sinusoidal scanlines, <strong>RGB aperture-grille subpixel shadow mask</strong> (<span class="math-inline">\(\text{mod}(\lfloor x_{\text{frag}} \rfloor, 3)\)</span>), <span class="math-inline">\(14\%\)</span> saturation boost</td></tr>
+<tr><td><strong>Mode 4</strong></td><td><code>RAW SIGNAL</code></td><td>Tape 05: Nacht der Untoten</td><td><code>0.00</code> <em>(Flat)</em></td><td><code>0.0000</code></td><td>Sharp unwarped Neo-PS1 output, fine combat grit grain (<span class="math-inline">\(3.2\%\)</span>), desaturated sepia-olive WWII tonal grade <span class="math-inline">\((1.02, 1.00, 0.94)\)</span></td></tr>
+<tr><td><strong>Mode 5</strong></td><td><code>REALISM BYPASS</code></td><td>Bedroom Hub (Realism Style)</td><td><code>0.00</code> <em>(Flat)</em></td><td><code>0.0000</code></td><td>Bypasses all VHS warp, scanlines, chroma bleed, and artificial grain; applies only a gentle <span class="math-inline">\(16\%\)</span> optical corner vignette</td></tr>
+</tbody></table></div>
+<p>Key equations executed per fragment in <code>POST_FRAG_SRC</code>:</p>
+<ol>
+<li><strong>Radial Barrel Distortion (<code>distortLens</code>):</strong></li>
+</ol>
+<div class="math-display">\[\mathbf{c} = \mathbf{u} - (0.5, 0.5), \quad r^2 = \mathbf{c} \cdot \mathbf{c}, \quad \mathbf{u}_{\text{warp}} = \mathbf{c}(1 + k r^2) + (0.5, 0.5)\]</div>
+<p>Fragments mapping outside <span class="math-inline">\([0, 1]^2\)</span> render the dark CRT bezel surround <span class="math-inline">\((0.01, 0.01, 0.012)\)</span>.</p>
+<ol>
+<li><strong>VHS Magnetic Tracking Bar & Bottom Head-Switching Skew:</strong></li>
+</ol>
+<p>A rolling horizontal tracking band at <span class="math-inline">\(y_{\text{band}} = \text{fract}(0.10\,t)\)</span> and the bottom <span class="math-inline">\(1.8\%\)</span> of the frame (<span class="math-inline">\(y < 0.018\)</span>, where helical-scan VCR heads switch magnetic tracks) apply time-seeded horizontal UV displacement:</p>
+<div class="math-display">\[\Delta u_{\text{track}} = 0.007\,k_{\text{track}}\,\text{smoothstep}(0.026, 0, |y - y_{\text{band}}|)\,\left(\text{hash}(\lfloor 180y \rfloor, \lfloor 24t \rfloor) - 0.5\right)\]</div>
+<ol>
+<li><strong>3-Tap Horizontal Chroma Smear & Highlight Halation (Mode 1):</strong></li>
+</ol>
+<div class="math-display">\[\mathbf{c}_{\text{avg}} = \frac{\mathbf{c}(u - \delta, v) + \mathbf{c}_{\text{chroma}}(u, v) + \mathbf{c}(u + \delta, v)}{3}, \quad \mathbf{c}' = \text{mix}(\mathbf{c}_{\text{chroma}}, \mathbf{c}_{\text{avg}}, 0.20) + \max(\mathbf{c}_{\text{avg}} - 0.55, \mathbf{0}) \odot (0.45, 0.28, 0.16)\]</div>
+<ol>
+<li><strong>CRT RGB Aperture-Grille Subpixel Mask (Mode 3):</strong></li>
+</ol>
+<p>Modulates each physical screen column <span class="math-inline">\(x_{\text{frag}} = \lfloor \text{gl\_FragCoord}.x \rfloor\)</span> by an alternating R, G, B phosphor triad:</p>
+<div class="math-display">\[\mathbf{m}_{\text{crt}}(x_{\text{frag}}) = \begin{cases} (1.05, 0.95, 0.95) & x_{\text{frag}} \equiv 0 \pmod 3 \\ (0.95, 1.05, 0.95) & x_{\text{frag}} \equiv 1 \pmod 3 \\ (0.95, 0.95, 1.05) & x_{\text{frag}} \equiv 2 \pmod 3 \end{cases}\]</div>
+<hr/>
+<h2>7. Per-Module Graphics, Geometry & Spatial Systems Breakdown</h2>
+<h3>7.1 3D Dusk Bedroom Hub (<code>games/hub_launcher.py</code>)</h3>
+<p>The player spawns inside a <span class="math-inline">\(5.8\text{m} \times 2.85\text{m} \times 5.0\text{m}\)</span> 1990s suburban bedroom looking out an East window onto a 3D twilight neighborhood diorama (pitched roofs, glowing amber streetlamps, powerlines, and distant silhouettes).</p>
+<ul>
+<li><strong>Three Selectable Rendering Architectures:</strong></li>
+</ul>
+<ol>
+<li><strong>Classic Menu (<code>hub_style == &quot;menu&quot;</code>, default):</strong> Seated in front of the glowing CRT television, the player navigates an on-screen VHS tape deck overlay while the TV's live phosphor color (<code>uTvColor</code>) dynamically shifts to match the selected tape's signature hue, casting real-time colored bounce light across the bedroom carpet and furniture.</li>
+<li><strong>Physical 3D VHS Box (<code>hub_style == &quot;box&quot;</code>, Dev Mode):</strong> Places an open cardboard VHS storage box on the bedroom floor holding five textured 3D cassette sleeves (including a blood-splattered <em>Nacht der Untoten</em> sleeve). Moving the mouse unprojects a 3D world ray <span class="math-inline">\(\mathbf{r}(t) = \mathbf{e} + t\hat{\mathbf{d}}\)</span> from screen coordinates through <span class="math-inline">\((\mathbf{P}\mathbf{V})^{-1}\)</span> and performs analytical Ray-OBB/AABB slab intersection (<code>_ray_aabb</code>) against the five 3D tapes; hovering a cassette smoothly elevates it out of the box and updates the live CRT preview screen.</li>
+<li><strong>Native HD Realism Bedroom (<code>hub_style == &quot;realism&quot;</code>):</strong> Toggled immersively in-game by inspecting the framed wall poster between the TV and East window (<code>[E / CLICK] INSPECT POSTER</code>). Rebuilds all bedroom meshes with high-resolution <span class="math-inline">\(256 \times 256\)</span> trilinear mipmapped textures, switches offscreen rendering to <code>PostProcessor.begin_native_scene(win_w, win_h)</code>, and activates the linear-space ACES shader <code>HUB_REALISM_FRAG_SRC</code>.</li>
+</ol>
+<ul>
+<li><strong>Parametric Cubic Hermite Camera Transitions:</strong> All camera transitions—sitting down onto the couch (<code>hub_state == &quot;sitting&quot;</code>), standing back up (<code>hub_state == &quot;standing&quot;</code>, <span class="math-inline">\(0.55\text{s}\)</span> transition to collision-verified target <span class="math-inline">\((2.90, 1.65, 3.68)\)</span>), zooming into the CRT television when inserting a tape (<code>hub_state == &quot;zooming&quot;</code>), and lying down on the bed to sleep and exit (<code>hub_state == &quot;sleeping&quot;</code>, <span class="math-inline">\(2.2\text{s}\)</span> roll/pitch/eye-lowering with audio and video fade to black)—are interpolated via <span class="math-inline">\(C^1\)</span>-continuous cubic Hermite smoothstep <span class="math-inline">\(s(t) = t^2(3 - 2t)\)</span>.</li>
+</ul>
+<figure><img src="report_assets/v6_hub_player_clean.png" alt="Clean Seated Classic Bedroom Hub"/><figcaption>Figure 4: Seated Classic Bedroom Hub (<code>hub_style = &quot;menu&quot;</code>), showcasing real-time CRT phosphor bounce lighting on the couch and carpet, sanitized tape catalog titles, and the East window twilight neighborhood diorama.</figcaption></figure>
+<figure><img src="report_assets/v5_hub_vhsbox.png" alt="Physical 3D VHS Box Hub Mode"/><figcaption>Figure 5: Physical 3D VHS Box mode (<code>hub_style = &quot;box&quot;</code>), where 3D mouse ray-unprojection (<code>_ray_aabb</code>) picks individual 3D cassette sleeves out of the cardboard box on the floor while updating the live CRT preview screen.</figcaption></figure>
+<figure><img src="report_assets/v6_bed_sleep.png" alt="Bedroom Immersion — Interactive Bed Sleep & Settings Menus"/><figcaption>Figure 6: Free-roam inspection in the 3D Bedroom Hub showing the contextual <code>[E / CLICK] SLEEP</code> interaction on the bed, which triggers a smooth <span class="math-inline">\(2.2\text{s}\)</span> camera lie-down and fade-out sequence.</figcaption></figure>
+<hr/>
+<h3>7.2 Tape 01: The Backrooms (<code>games/backrooms.py</code>)</h3>
+<ul>
+<li><strong>Procedural <span class="math-inline">\(36 \times 36\)</span> Multi-Zone Architecture:</strong> Generates a connected <span class="math-inline">\(36 \times 36\)</span> cell labyrinth (<span class="math-inline">\(108\text{m} \times 108\text{m}\)</span> at <span class="math-inline">\(3.0\text{m}\)</span> per tile) partitioned into six distinct architectural zones with varying ceiling heights (<code>zoneCeilingY(z)</code> <span class="math-inline">\(\in [2.7\text{m}, 4.5\text{m}]\)</span>) and fluorescent color temperatures (<code>zoneLightTint(z)</code>):</li>
+<li><em>Zone 1:</em> Classic Level 0 Yellow Wallpaper (<span class="math-inline">\(3.15\text{m}\)</span> ceiling, warm <span class="math-inline">\(1.0, 0.96, 0.78\)</span> ballast)</li>
+<li><em>Zone 2:</em> High-Ceiling Pillar Hall (<span class="math-inline">\(4.50\text{m}\)</span> ceiling, grand structural columns)</li>
+<li><em>Zone 3:</em> Low-Ceiling Concrete Maintenance Tunnels (<span class="math-inline">\(2.70\text{m}\)</span> ceiling, industrial green-white <span class="math-inline">\(0.82, 0.96, 0.87\)</span>)</li>
+<li><em>Zone 4:</em> Sterile Office Annex (<span class="math-inline">\(3.15\text{m}\)</span> ceiling, cool white <span class="math-inline">\(0.95, 0.98, 0.92\)</span>)</li>
+<li><em>Zone 5:</em> Flooded Pools (<span class="math-inline">\(3.60\text{m}\)</span> ceiling, cyan reflections with animated vertex/fragment water ripple <code>sin(vWorldPos.x <em> 3.2 + uTime </em> 1.6) <em> cos(vWorldPos.z </em> 3.2 - uTime * 1.2)</code>)</li>
+<li><em>Zone 6:</em> Crimson Emergency Corridor (<span class="math-inline">\(3.00\text{m}\)</span> ceiling, pulsing red alarm lighting)</li>
+<li><strong>3D Handheld Xenon Flash Camera Viewmodel:</strong> Rendered in screen-space/camera-local coordinates (<code>rawZone == 9</code>) with a dynamic emissive charge indicator LED (<code>vEmissive == 3.0</code>, <code>uLedColor</code> shifting from charging red to ready emerald green). Firing the flash triggers a high-intensity wide-cone Xenon burst (<code>uFlashBurst</code>) that temporarily punches through distance fog (<code>fogFactor = mix(fogFactor, 1.0, clamp(uFlashBurst * 0.45, 0.0, 0.45))</code>) and stuns/uncloaks the arachnid entity.</li>
+<li><strong>8-Legged Arachnid Geometry & Multi-Surface Orientation:</strong> Constructed in <code>games/backrooms.py</code> (<code>build_backrooms_stalker_mesh</code>) with an elongated segmented cephalothorax, bulbous abdomen, mandibles, glinting eye cluster, and 8 multi-jointed spider legs. When transitioning onto walls (<code>surface == 1</code>) or inverted onto ceilings (<code>surface == 2</code>), its model matrix <span class="math-inline">\(\mathbf{M}\)</span> pitches/rolls by <span class="math-inline">\(\pm 90^\circ\)</span> or <span class="math-inline">\(180^\circ\)</span> and updates <code>uStalkerSurface</code> so <code>BACKROOMS_FRAG_SRC</code> matches the exact surface irradiance.</li>
+</ul>
+<figure><img src="report_assets/v5_backrooms_spider.png" alt="Backrooms 8-Legged Arachnid Stalker Exposed by Xenon Flash"/><figcaption>Figure 7: Tape 01 (The Backrooms) showing the 8-legged arachnid stalker mid-corridor after being exposed by the handheld Xenon flash camera.</figcaption></figure>
+<hr/>
+<h3>7.3 Tape 02: Pinewoods (<code>games/forest.py</code>)</h3>
+<ul>
+<li><strong>Continuous Analytical Terrain Heightfield:</strong> Constructs a <span class="math-inline">\(220\text{m} \times 220\text{m}\)</span> triangulated terrain grid whose elevation <span class="math-inline">\(h(x, z)\)</span> is defined by a continuous multi-frequency trigonometric surface with a flattened central basin:</li>
+</ul>
+<div class="math-display">\[h(x, z) = \left(1.4\sin(0.045x)\cos(0.045z) + 0.65\sin(0.11x + 0.08z) + 0.30\cos(0.19z - 0.07x)\right) \cdot \text{clamp}\left(\frac{\sqrt{x^2 + z^2} - 12.0}{28.0}, 0.0, 1.0\right)\]</div>
+<p>Finite-difference partial derivatives <span class="math-inline">\((\frac{\partial h}{\partial x}, \frac{\partial h}{\partial z})\)</span> are evaluated at every vertex to construct analytic unit surface normals <span class="math-inline">\(\mathbf{N}(x, z) = \frac{(-\partial_x h,\; 1,\; -\partial_z h)}{\sqrt{(\partial_x h)^2 + 1 + (\partial_z h)^2}}\)</span> for smooth flashlight incidence across hills.</p>
+<ul>
+<li><strong>Sparse Gravel Trail & Landmark Integration:</strong> Six procedural landmarks (Abandoned Campfire, Radio Pylon with a pulsing red aviation point-light beacon <code>uBeaconPos</code>, Timber Watchtower, Ruined Brick Chapel, Logging Shed, and Graveyard Stone Circle) are connected by subtle, broken gravel paths (<code>hash &lt; 0.44</code> procedural patch masking) so navigation requires sweeping the flashlight cone rather than following solid bright lines.</li>
+<li><strong>Frustum Gaze Detection & Analog Static Feedback:</strong> Each frame, the normalized vector <span class="math-inline">\(\hat{\mathbf{v}}_{\text{slender}}\)</span> from the player's camera to Slenderman is tested against the camera forward vector <span class="math-inline">\(\hat{\mathbf{f}}\)</span> (<span class="math-inline">\(\cos\phi = \hat{\mathbf{v}}_{\text{slender}} \cdot \hat{\mathbf{f}}\)</span>) and unobstructed ray distance. Looking toward Slenderman within the view cone (<span class="math-inline">\(\cos\phi > 0.72\)</span>) drives <code>uStaticIntensity</code> into <code>POST_FRAG_SRC</code>, triggering proportional horizontal scanline jitter and translucent analog snow.</li>
+</ul>
+<hr/>
+<h3>7.4 Tape 03: The House (<code>games/house.py</code>) & Unified 3D Navigation (<code>engine/nav3d.py</code>)</h3>
+<ul>
+<li><strong>Watertight 3-Story Integer Grid Architecture:</strong> Built on a strict <span class="math-inline">\(1.0\text{m}\)</span> integer coordinate grid (<code>HOUSE_W = 22</code>, <code>HOUSE_D = 18</code>, <code>ROOM_H = 3.2</code>) across three connected stories (<code>FLOOR_Y = [0.0, 3.4, 6.8]</code>):</li>
+<li><strong>Basement (<code>Y = 0.0m</code> to <code>3.2m</code>):</strong> Cellar storage, boiler room, louver closet, and 2-car garage with parked SUV (<code>STALKER_SPAWN = (0, 15.5, 13.5)</code>).</li>
+<li><strong>Ground Floor (<code>Y = 3.4m</code> to <code>6.6m</code>):</strong> Grand Foyer, Living/Dining Room (with hideable table), Kitchen & Corner Pantry Closet, Study, and Front Exit Door.</li>
+<li><strong>Upper Floor (<code>Y = 6.8m</code> to <code>10.0m</code>):</strong> Upper Gallery, Guest Bedroom (player spawn), Master Bedroom, Bathroom, and Spare Attic.</li>
+</ul>
+<p>Every floor slab cuts exact rectangular stairwell openings (<code>is_in_cutout</code>) and seals vertical inter-floor riser collars (<code>0.20m</code> fascia collars between <code>FLOOR_Y[f] + ROOM_H</code> and <code>FLOOR_Y[f + 1]</code>), guaranteeing zero geometric gaps or Z-fighting. Closing any room or closet door invokes <code>push_player_clear_of_closing_doors</code> (<code>0.49m</code> side-aware wall-checked nudge) plus <code>cur_pos</code> depenetration escape in <code>can_move_to</code> so doors never pin the player.</p>
+<ul>
+<li><strong>Alpha-Cutout Slatted Louver Closets & Meaningful Lighter Stealth:</strong> Walk-in hiding closets feature procedural slatted louver door textures (<code>HS_DOOR_CLOSET</code>) where horizontal alpha slots (<span class="math-inline">\(\alpha = 0\)</span>) are discarded in <code>HOUSE_FRAG_SRC</code>, allowing the player to physically see the hallway and watch the black-robed Ghostface Stalker walk past while hidden inside. Keeping the handheld Zippo lighter ignited (<code>[F]</code>) emits an <span class="math-inline">\(8\text{m}\)</span> warm flickering point light (<code>uLighterPos</code>) that visually spills out through the closet louvers and alerts the stalker at <span class="math-inline">\(9.0\text{m}\)</span>–<span class="math-inline">\(9.5\text{m}\)</span> through closets or under tables, while shutting it off keeps unseen hiding safe.</li>
+<li>*<em>Unified 3D Multi-Elevation A\</em> Pathfinding, LKP Memory & Stairwell Raycasting (<code>engine/nav3d.py</code>):**</li>
+<li><code>NavGrid3D</code> represents all three floors and three staircases as a unified 3D graph on a <span class="math-inline">\(1.0\text{m}\)</span> integer grid with corner-safe diagonal checks and <span class="math-inline">\(0.29\text{m}\)</span> agent radius clearance.</li>
+<li>Path planning uses 8-way multi-floor A\* with elevation heuristics, followed by greedy thick-capsule string-pulling (<code>_smooth_flat_segment</code>) and explicit committed stair traversal states (<code>STAIR_ENTER</code> → <code>STAIR_CLIMB</code> → <code>STAIR_EXIT</code>) with bounded yaw angular velocity (<code>lerp_angle</code> at <code>7.4 rad/s</code>).</li>
+<li><code>has_3d_house_los</code> steps a 3D segment ray from the stalker's eye height to the player's camera, checking horizontal floor-slab plane intersections (<code>FLOOR_Y[upper_f] - 0.10</code>, permitting diagonal sightlines through <code>STAIRS</code> cutouts while blocking vision through solid ceilings) and 2D walls/closed doors per floor. When direct LOS breaks, the Stalker routes strictly to his Last-Known Position (<code>st_last_known</code>) rather than tracking live coordinates through walls, and <code>nearest_table_approach</code> samples perimeter points every <code>0.45m</code> around crawl-tables/beds to close in on the player-nearest edge.</li>
+</ul>
+<figure><img src="report_assets/v5_house_clean_stalker.png" alt="The House — Watertight 3-Story Manor, Zippo Lighter Lighting & Faceless Stalker"/><figcaption>Figure 8: Tape 03 (The House) rendered with <code>HOUSE_FRAG_SRC</code> and Mode 1 (Analog VHS), showing the handheld 3D Zippo lighter viewmodel illuminating the stairwell, moonlit rim lighting on the faceless black-robed Stalker (<code>matKind == 3</code>), and pure pitch-black void inside its hood (<code>matKind == 4</code>).</figcaption></figure>
+<hr/>
+<h3>7.5 Tape 04: Bloodkeep (<code>games/castlevania.py</code>)</h3>
+<ul>
+<li><strong>Hybrid 2D Raster-to-OpenGL CRT Pipeline:</strong> Implements a complete side-scrolling gothic action-platformer rendered onto the <span class="math-inline">\(640 \times 360\)</span> <code>OverlayTexture</code> surface and processed through OpenGL Pass 2 (<code>POST_FRAG_SRC</code> Mode 3: <code>ARCADE CRT</code>), combining pixel-art sprite/tile rendering with GPU barrel curvature, 180-line CRT scanlines, and RGB phosphor aperture-grille subpixels.</li>
+<li><strong>Branching Level Architecture & World-Locked Masonry:</strong> Features an upper Castle Keep Courtyard / Great Hall route (multi-layer gothic stained-glass parallax cathedral windows, bone pillars, candelabrum drops) and a mid-stage downward staircase leading into a submerged <strong>Underground Sewers</strong> route (world-locked damp green brick masonry, deep water hazard pits, floating timber platforms, jumping fireball-spitting Mermen with full platform-edge gravity state machines, and Sewer Rats).</li>
+<li><strong>Dual Playable Heroes & Multi-Phase Bosses:</strong> Players can toggle (<code>[T]</code>) between the <strong>Crusader</strong> (heavy horizontal morningstar chain-whip + holy cross boomerang) and the <strong>Rapier Duelist</strong> (fast 3-hit silver rapier flurry, <span class="math-inline">\(+18\%\)</span> movement speed, featherweight jump arc, and throwing daggers), battling either the upper-keep <strong>Phantom Bat</strong> or the lower-sewer <strong>Giant Sewer Gator</strong>.</li>
+</ul>
+<figure><img src="report_assets/v5_castlevania_sewers_duelist.png" alt="Bloodkeep — Underground Sewers Branch, Rapier Duelist & Arcade CRT Shader"/><figcaption>Figure 9: Tape 04 (Bloodkeep) in the Underground Sewers branch with the Rapier Duelist, rendered through the OpenGL Mode 3 Arcade CRT shader (Trinitron curvature, scanlines, and RGB aperture-grille subpixel mask).</figcaption></figure>
+<hr/>
+<h3>7.6 Tape 05: Nacht der Untoten (<code>games/nacht.py</code>)</h3>
+<ul>
+<li><strong>Two-Story WWII Bunker & Exterior Fog Partitioning:</strong> Models the complete two-story concrete airfield bunker (<span class="math-inline">\(X \in [0, 20]\text{m}, Z \in [0, 16]\text{m}\)</span>, Ground Floor <span class="math-inline">\(Y=0.0\text{m}\)</span> + Upper Floor <span class="math-inline">\(Y=3.4\text{m}\)</span>) surrounded by moonlit exterior spawn lanes, barbed-wire barricades, sandbags, and flickering barrel fires. Interior and exterior fragments are partitioned via <code>vZone</code> (<code>matKind == 3</code> for exterior terrain) so exterior zombies emerge out of thick moonlit airfield fog with grazing rim highlights (<code>pow(1.0 - max(dot(N, V), 0.0), 2.2)</code>).</li>
+<li><strong>Dynamic 3D Navigation Graph & Iterative Crowd Separation:</strong></li>
+<li>Zombies spawn outside in the fog, march to one of 6 planked window/door barriers, tear planks off one by one, vault through the opening into the bunker, and switch to <code>NavGrid3D</code> 3D A\* pursuit across both floors.</li>
+<li>When the player spends points to clear the <strong>HELP Room Door</strong> (<code>1000 PTS</code>) or <strong>Upstairs Debris</strong> (<code>1000 PTS</code>), <code>nav.set_barrier_open(...)</code> dynamically unlocks those 3D graph edges in real time so zombies immediately route through the newly opened rooms and staircases.</li>
+<li>To prevent undead hordes from clipping into a single overlapping mesh, <code>separate_agent_crowd</code> (<code>engine/nav3d.py</code>) executes a 4-iteration relaxation solver each frame with wall-slide fallback and stair Z-queue spacing, guaranteeing a minimum inter-agent separation radius (<span class="math-inline">\(d_{\min} \ge 0.80\text{m}\)</span>).</li>
+<li><strong>Articulated Hierarchical Zombie Limbs & CoD-Style Melee Wind-Up:</strong></li>
+<li>Each zombie is rendered as two separately transformed VAOs (<code>_build_zombie_parts</code>): the lower/upper torso-head mesh and a <strong>shoulder-pivoted dual-arm mesh</strong> (<span class="math-inline">\(Y_{\text{pivot}} = 1.32\text{m}\)</span>).</li>
+<li>Entering melee range (<span class="math-inline">\(1.28\text{m}\)</span>) triggers a telegraphed 2-phase attack state machine: a <span class="math-inline">\(0.42\text{s}\)</span> overhead wind-up (<code>pitch = +0.95 rad</code>) where the zombie stops advancing and raises its claws, followed by a <span class="math-inline">\(0.28\text{s}\)</span> downward slash (<code>pitch = -0.55 rad</code>). Damage is only applied at the wind-up-to-slash transition frame if the player remains within reach (<span class="math-inline">\(1.48\text{m}\)</span>), allowing skilled players to bait and backpedal out of zombie swipes.</li>
+<li><strong>12 Procedural 3D Weapon Viewmodels & Dynamic Muzzle Lighting:</strong> Includes 12 distinct 3D firearms (<code>M1911</code>, <code>Kar98k</code>, <code>M1A1 Carbine</code>, <code>MP40</code>, <code>Thompson</code>, <code>M1897 Trench Gun</code>, <code>Double-Barrel</code>, <code>STG-44</code>, <code>BAR</code>, <code>FG42</code>, <code>MG42</code>, and the <code>Ray Gun</code> with glowing emerald plasma rings <code>vEmissive == 2.0</code>), rendered with procedural recoil kick, reload pitch animations, and real-time dynamic point light flashes (<code>uMuzzlePos</code>, <code>uMuzzleCol</code>, <code>uMuzzlePower</code>) in <code>NACHT_FRAG_SRC</code>.</li>
+</ul>
+<figure><img src="report_assets/v5p_nacht_swing.png" alt="Nacht der Untoten — Articulated Zombie Melee Wind-Up & Crowd Separation"/><figcaption>Figure 10: Tape 05 (Nacht der Untoten) showing articulated shoulder-pivoted zombie arms raised in the <span class="math-inline">\(0.42\text{s}\)</span> overhead melee wind-up phase, iterative crowd separation preventing mesh overlap, and Mode 4 (Raw Signal) WWII color grading.</figcaption></figure>
+<figure><img src="report_assets/v4_nacht_raygun.png" alt="Nacht der Untoten — Emerald Ray Gun Viewmodel & Plasma Point-Light Illumination"/><figcaption>Figure 11: Tape 05 (Nacht der Untoten) firing the 3D Ray Gun viewmodel, where <code>vEmissive = 2.0</code> drives the glowing emerald plasma coils and <code>uMuzzleCol</code> casts real-time green point-light illumination across nearby bunker walls and zombies.</figcaption></figure>
+<hr/>
+<h2>8. Procedural DSP Audio Synthesis & Spatial Mixer (<code>engine/audio.py</code>)</h2>
+<p>To match the zero-external-asset architecture of the OpenGL renderer, <code>SoundBank</code> (<code>engine/audio.py</code>) synthesizes <strong>over 35 distinct stereo audio waveforms and musical cues</strong> in memory at 44.1 kHz (<code>16-bit signed PCM stereo</code>) using vectorized NumPy digital signal processing:</p>
+<ul>
+<li><strong>Continuous Ambient & Mechanical Loops:</strong> 60 Hz + 120 Hz + 180 Hz harmonic fluorescent ballast hum with amplitude modulation (<code>hum</code>), leaky pipe drips, eerie night wind filtered noise (<code>forest_wind</code>), 18 Hz camcorder tape motor whirr (<code>vhs_hum</code>), and Dead-by-Daylight-style rising chase percussion (<code>chase_dbd</code>).</li>
+<li><strong>Procedural Chiptune & Gothic BGM Synthesis:</strong> Multi-voice square, pulse, triangle, and noise-channel synthesis generating both <em>"Bloody Tears"</em> (<code>cv_bgm</code>) for the Crusader and <em>"Vampire Killer"</em> (<code>cv_bgm_duelist</code>) for the Rapier Duelist.</li>
+<li><strong>Reserved Loop Channel Architecture & 3D Stereo Panning:</strong></li>
+<li>Reserves SDL_mixer channels <code>0..7</code> exclusively for continuous ambient loops (<code>pygame.mixer.set_reserved(8)</code>), tracked by deterministic integer channel ID (<code>_loop_ids: dict[str, int]</code>) rather than ephemeral wrapper objects.</li>
+<li>Implements a 3D spatial acoustic solver (<code>update_spatial_loop</code>) that computes distance attenuation <span class="math-inline">\(A(d) = \max(0, 1 - d / d_{\max})^{1.6}\)</span>, interaural stereo panning <span class="math-inline">\(\text{pan} = \hat{\mathbf{r}}_{\text{cam}} \cdot \hat{\mathbf{d}}_{\text{src}} \in [-1, 1]\)</span>, and wall-occlusion low-pass muffling (<span class="math-inline">\(0.48\times\)</span> gain when occluded by solid architecture).</li>
+<li>Prevents SDL_mixer pre-panning volume spikes by invoking 1-argument centered <code>ch.set_volume(0.0)</code> strictly prior to <code>ch.play(snd, loops=-1)</code> and applying proportional pause ducking (<code>duck_all_loops</code>) so silent proximity channels never wake at <span class="math-inline">\(100\%\)</span> volume while paused.</li>
+</ul>
+<hr/>
+<h2>9. Retail Dev-Mode Gating, Packaging & Verification Matrix</h2>
+<h3>9.1 Retail Player Experience vs. Dev Mode (<code>settings.dev_mode</code>)</h3>
+<p>By default, the suite launches in a sanitized retail configuration (<code>settings.dev_mode = False</code>) where all internal engineering jargon, debug hotkeys (<code>V</code>, <code>P</code>, <code>N</code>, <code>F3</code>, <code>B</code>, <code>H</code>, <code>G</code>, <code>F4</code>–<code>F8</code>), and shader/resolution diagnostics are hidden behind a clean 5-button Settings menu. Toggling <strong><code>[D] DEV MODE: ON</code></strong> in the Bedroom Hub Settings menu (or passing <code>--dev</code> on the command line) unlocks live runtime inspection of all 5 post-processing shaders, 5 internal FBO resolution presets, 3 Bedroom Hub architectures, Detailed vs. Geometric asset buffers, noclip fly-cameras, and godmode toggles.</p>
+<figure><img src="report_assets/v6_pause_dev.png" alt="Retail Player Settings Menu vs. Expanded Dev Mode Settings Menu"/><figcaption>Figure 12: The Bedroom Hub Settings overlay with Dev Mode enabled (<code>[D] DEV MODE: ON</code>), exposing live runtime controls for the OpenGL FBO resolution presets, post-processing shaders, hub rendering architectures, and model detail buffers over a translucent dimmed 3D framebuffer.</figcaption></figure>
+<h3>9.2 Standalone Windows Executable (<code>dist/VHS_Archive.exe</code>)</h3>
+<p>The complete Python 3.11 + PyOpenGL + NumPy + SDL2/Pygame runtime and all <code>engine.<em></code> / <code>games.</em></code> submodules are compiled into a single portable 64-bit Windows executable (<code>dist/VHS_Archive.exe</code>, <span class="math-inline">\(31.53\text{ MB}\)</span>) via PyInstaller (<code>--onefile --noconsole</code>) with a custom multi-resolution T-120 VHS videocassette icon (<code>256px</code> down to <code>16px</code>).</p>
+<h3>9.3 Hardware OpenGL & Subsystem Verification Summary</h3>
+<div class="table-wrap"><table><thead><tr><th>Subsystem / Verification Test</th><th>Target Module(s)</th><th>Measured Result</th></tr></thead><tbody>
+<tr><td><strong>GLSL 330 Core Compilation & Linking</strong></td><td>All 8 Shader Programs (<code>engine/shaders.py</code>)</td><td><strong>PASS</strong> (<code>0</code> compile/link errors, <code>GL_NO_ERROR</code>)</td></tr>
+<tr><td><strong>Offscreen FBO Completeness & Aspect Scaling</strong></td><td><code>LowResFBO</code> (<code>320x180</code> to <code>Native Full-Res</code>)</td><td><strong>PASS</strong> (<code>GL_FRAMEBUFFER_COMPLETE</code>)</td></tr>
+<tr><td>*<em>3D Multi-Elevation A\</em> & Stairwell Raycaster**</td><td><code>engine/nav3d.py</code>, <code>games/house.py</code></td><td><strong>PASS</strong> (4 multi-floor routes, <code>0</code> stuck frames, <code>max dyaw = 0.12 rad</code>)</td></tr>
+<tr><td><strong>House AI, LKP Memory, Crawl-Table & Door Physics</strong></td><td><code>games/house.py</code></td><td><strong>PASS</strong> (Basement spawn <code>15.88m</code>/<code>LOS=False</code>, LKP <code>0.18m</code>, 7 tables/21 spots <code>max=1.53s</code>, 13 doors/78 scenarios <code>0</code> traps)</td></tr>
+<tr><td><strong>Iterative 4-Pass Crowd Separation Solver</strong></td><td><code>engine/nav3d.py</code>, <code>games/nacht.py</code></td><td><strong>PASS</strong> (6 coincident agents separated to <span class="math-inline">\(d_{\min} \ge 0.801\text{m}\)</span>)</td></tr>
+<tr><td><strong>Arachnid 3-Surface Chameleon Irradiance Match</strong></td><td><code>games/backrooms.py</code>, <code>BACKROOMS_FRAG_SRC</code></td><td><strong>PASS</strong> (Floor <code>0</code>, Wall <code>1</code>, and Ceiling <code>2</code> diffuse match verified)</td></tr>
+<tr><td><strong>Pause Overlay Frame-Over-Frame Alpha Stability</strong></td><td><code>engine/pause_menu.py</code>, <code>OverlayTexture</code></td><td><strong>PASS</strong> (30 paused frames: background luminance stable, zero black-out)</td></tr>
+<tr><td><strong>Standalone Win64 Executable Smoke Test</strong></td><td><code>dist/VHS_Archive.exe</code></td><td><strong>PASS</strong> (Launches OpenGL 3.3 Core window cleanly, exit code <code>0</code>)</td></tr>
+</tbody></table></div>
+  </div>
+</body>
+</html>

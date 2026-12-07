@@ -1,0 +1,24 @@
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Local IDE & OS files
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# PyInstaller build outputs (distributed via GitHub Releases)
+dist/
+build/
+*.spec
+
+# Personal stage presentation files (excluded from repository)
+PRESENTER_GUIDE.html
+PRESENTER_GUIDE.pdf
+PRESENTER_GUIDE.md
